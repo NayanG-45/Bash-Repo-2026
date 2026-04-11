@@ -7,7 +7,12 @@
 # the default weather for the current IP. Add your logic to set `CITY=$1` if
 # `$1` is not empty, otherwise leave it blank.
 
-CITY=""
 
+CITY=""
+if [ "$1" = "" ]; then
+    CITY=$(curl -s ipinfo.io/city)
+else
+    CITY="$1"
+fi
 # Fetching from wttr.in
 curl -s "wttr.in/${CITY}?0"
