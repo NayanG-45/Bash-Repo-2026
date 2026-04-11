@@ -9,10 +9,10 @@
 
 
 CITY=""
-if [ "$1" = "" ]; then
-    CITY=$(curl -s ipinfo.io/city)
-else
+if [ -n "$1" ]; then
     CITY="$1"
+else
+    CITY=""
 fi
 # Fetching from wttr.in
 curl -s "wttr.in/${CITY}?0"
