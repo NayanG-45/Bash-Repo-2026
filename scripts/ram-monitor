@@ -16,6 +16,7 @@ total_ram=$(free -m | awk '/^Mem:/{print $2}')
 used_ram=$((total_ram - available_ram ))
 
 percent=$(( (used_ram * 100) / total_ram ))
+echo "RAM Usage: $percent %"
 if [ "$percent" -ge 80 ]; then
     echo "WARNING: RAM almost filled "
 fi 
